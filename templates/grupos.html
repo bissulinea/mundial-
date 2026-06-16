@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Grupos Mundial 2026</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<header>
+    <h1>🏆 Grupos Mundial 2026</h1>
+</header>
+
+<nav class="menu">
+    <a href="/">Inicio</a>
+    <a href="/grupos">Grupos</a>
+    <a href="/tabla">Tabla</a>
+    <a href="/prediccion">Predicción</a>
+    <a href="/eliminatorias">Eliminatorias</a>
+    <a href="/campeon">Campeón</a>
+    <a href="/partidos">Partidos</a>
+    <a href="/estadisticas">Estadísticas</a>
+</nav>
+
+<div class="contenedor">
+
+    {% for nombre, equipos in grupos.items() %}
+
+    <div class="tarjeta">
+
+        <h2>{{ nombre }}</h2>
+
+        <ul>
+            {% for equipo in equipos %}
+                <li>{{ equipo }}</li>
+            {% endfor %}
+        </ul>
+
+    </div>
+
+    <br>
+
+    {% endfor %}
+
+</div>
+
+</body>
+
+</html>

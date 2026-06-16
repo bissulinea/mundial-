@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Predicción</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<header>
+    <h1>⚽ Predicción de Partido</h1>
+</header>
+
+<nav class="menu">
+    <a href="/">Inicio</a>
+    <a href="/grupos">Grupos</a>
+    <a href="/tabla">Tabla</a>
+    <a href="/prediccion">Predicción</a>
+    <a href="/eliminatorias">Eliminatorias</a>
+    <a href="/campeon">Campeón</a>
+    <a href="/partidos">Partidos</a>
+    <a href="/estadisticas">Estadísticas</a>
+</nav>
+
+<div class="contenedor">
+
+    <div class="tarjeta">
+
+        <h2>{{ resultado.local }} VS {{ resultado.visitante }}</h2>
+
+        <h1>
+            {{ resultado.goles_local }}
+            -
+            {{ resultado.goles_visitante }}
+        </h1>
+
+        <h2>
+            🏆 Ganador: {{ resultado.ganador }}
+        </h2>
+
+    </div>
+
+</div>
+
+</body>
+</html>

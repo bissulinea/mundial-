@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Eliminatorias</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<header>
+    <h1>🏆 Eliminatorias Mundial 2026</h1>
+</header>
+
+<nav class="menu">
+    <a href="/">Inicio</a>
+    <a href="/grupos">Grupos</a>
+    <a href="/tabla">Tabla</a>
+    <a href="/prediccion">Predicción</a>
+    <a href="/eliminatorias">Eliminatorias</a>
+    <a href="/campeon">Campeón</a>
+    <a href="/partidos">Partidos</a>
+    <a href="/estadisticas">Estadísticas</a>
+</nav>
+
+<div class="contenedor">
+
+<h2>Octavos de Final</h2>
+
+{% for local, visitante in octavos %}
+
+<div class="tarjeta">
+
+<h3>{{ local }}</h3>
+
+<p>VS</p>
+
+<h3>{{ visitante }}</h3>
+
+</div>
+
+<br>
+
+{% endfor %}
+
+</div>
+
+</body>
+</html>

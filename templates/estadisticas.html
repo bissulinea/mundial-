@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Estadísticas Mundial 2026</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<header>
+    <h1>📈 Estadísticas Mundial 2026</h1>
+</header>
+
+<nav class="menu">
+    <a href="/">🏠 Inicio</a>
+    <a href="/grupos">🏆 Grupos</a>
+    <a href="/tabla">📊 Tabla</a>
+    <a href="/prediccion">⚽ Predicción</a>
+    <a href="/partidos">📅 Partidos</a>
+    <a href="/estadisticas">📈 Estadísticas</a>
+    <a href="/eliminatorias">🥇 Eliminatorias</a>
+    <a href="/campeon">👑 Campeón</a>
+</nav>
+
+<div class="contenedor">
+
+    <h2>Ranking de Equipos</h2>
+
+    <table>
+
+        <tr>
+            <th>Equipo</th>
+            <th>Goles</th>
+            <th>Victorias</th>
+            <th>Derrotas</th>
+        </tr>
+
+        {% for fila in datos %}
+
+        <tr>
+            <td>{{ fila.equipo }}</td>
+            <td>{{ fila.goles }}</td>
+            <td>{{ fila.victorias }}</td>
+            <td>{{ fila.derrotas }}</td>
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+</div>
+
+</body>
+</html>

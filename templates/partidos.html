@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Partidos API Football</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<header>
+    <h1>⚽ Partidos Reales API-Football</h1>
+</header>
+
+<nav class="menu">
+    <a href="/">🏠 Inicio</a>
+    <a href="/grupos">🏆 Grupos</a>
+    <a href="/tabla">📊 Tabla</a>
+    <a href="/prediccion">⚽ Predicción</a>
+    <a href="/partidos">📅 Partidos</a>
+    <a href="/eliminatorias">🥇 Eliminatorias</a>
+    <a href="/campeon">👑 Campeón</a>
+</nav>
+
+<div class="contenedor">
+
+<h2>Resultados Reales</h2>
+
+<table>
+
+<tr>
+    <th>Fecha</th>
+    <th>Local</th>
+    <th>Resultado</th>
+    <th>Visitante</th>
+</tr>
+
+{% for partido in partidos %}
+
+<tr>
+    <td>{{ partido.fecha }}</td>
+
+    <td>{{ partido.local }}</td>
+
+    <td>
+        {{ partido.goles_local }}
+        -
+        {{ partido.goles_visitante }}
+    </td>
+
+    <td>{{ partido.visitante }}</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+</body>
+</html>

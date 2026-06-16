@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Tabla de Posiciones</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<header>
+    <h1>📊 Tabla de Posiciones</h1>
+</header>
+
+<nav class="menu">
+   <a href="/">Inicio</a>
+    <a href="/grupos">Grupos</a>
+    <a href="/tabla">Tabla</a>
+    <a href="/prediccion">Predicción</a>
+    <a href="/eliminatorias">Eliminatorias</a>
+    <a href="/campeon">Campeón</a>
+    <a href="/partidos">Partidos</a>
+    <a href="/estadisticas">Estadísticas</a>
+</nav>
+
+<div class="contenedor">
+
+<table>
+
+<tr>
+    <th>Equipo</th>
+    <th>PJ</th>
+    <th>PG</th>
+    <th>PE</th>
+    <th>PP</th>
+    <th>GF</th>
+    <th>GC</th>
+    <th>PTS</th>
+</tr>
+
+{% for equipo in posiciones %}
+<tr>
+    <td>{{ equipo.equipo }}</td>
+    <td>{{ equipo.pj }}</td>
+    <td>{{ equipo.pg }}</td>
+    <td>{{ equipo.pe }}</td>
+    <td>{{ equipo.pp }}</td>
+    <td>{{ equipo.gf }}</td>
+    <td>{{ equipo.gc }}</td>
+    <td>{{ equipo.pts }}</td>
+</tr>
+{% endfor %}
+
+</table>
+
+</div>
+
+</body>
+</html>

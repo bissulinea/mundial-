@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Predicción Mundial 2026</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<header>
+    <h1>⚽ Mundial FIFA 2026</h1>
+    <p>Sistema Inteligente de Predicción de Partidos</p>
+</header>
+
+<nav class="menu">
+    <a href="/">🏠 Inicio</a>
+    <a href="/grupos">🏆 Grupos</a>
+    <a href="/tabla">📊 Tabla</a>
+    <a href="/prediccion">⚽ Predicción</a>
+    <a href="/eliminatorias">🥇 Eliminatorias</a>
+    <a href="/campeon">👑 Campeón</a>
+    <a href="/partidos">📅 Partidos</a>
+    <a href="/estadisticas">📈 Estadísticas</a>
+</nav>
+
+<div class="contenedor">
+
+    <h2>🌎 Resumen Mundial 2026</h2>
+
+    <div class="tarjetas">
+
+        <div class="tarjeta">
+            <h3>🏆 Equipos</h3>
+            <h1>48</h1>
+        </div>
+
+        <div class="tarjeta">
+            <h3>⚽ Partidos</h3>
+            <h1>104</h1>
+        </div>
+
+        <div class="tarjeta">
+            <h3>🥇 Clasificados</h3>
+            <h1>32</h1>
+        </div>
+
+        <div class="tarjeta">
+            <h3>👑 Favorito</h3>
+            <h1>Argentina</h1>
+        </div>
+
+    </div>
+
+    <h2>📅 Próximos Partidos</h2>
+
+<div class="tarjetas">
+
+    <div class="tarjeta">
+        <h3>🇲🇽 México</h3>
+        <p>VS</p>
+        <h3>🇨🇦 Canadá</h3>
+    </div>
+
+    <div class="tarjeta">
+        <h3>🇦🇷 Argentina</h3>
+        <p>VS</p>
+        <h3>🇨🇱 Chile</h3>
+    </div>
+
+    <div class="tarjeta">
+        <h3>🇧🇷 Brasil</h3>
+        <p>VS</p>
+        <h3>🇵🇹 Portugal</h3>
+    </div>
+
+    <div class="tarjeta">
+        <h3>🇫🇷 Francia</h3>
+        <p>VS</p>
+        <h3>🇪🇸 España</h3>
+    </div>
+
+</div>
+
+    <h2>📅 Próximos Partidos</h2>
+
+    <div class="tarjetas">
+
+        <div class="tarjeta">
+            <h3>🇲🇽 México</h3>
+            <p>VS</p>
+            <h3>🇨🇦 Canadá</h3>
+        </div>
+
+        <div class="tarjeta">
+            <h3>🇦🇷 Argentina</h3>
+            <p>VS</p>
+            <h3>🇨🇱 Chile</h3>
+        </div>
+
+        <div class="tarjeta">
+            <h3>🇧🇷 Brasil</h3>
+            <p>VS</p>
+            <h3>🇵🇹 Portugal</h3>
+        </div>
+
+    </div>
+
+    <h2>🏆 Equipos Destacados</h2>
+
+    <div class="tarjetas">
+
+       {% for equipo in equipos %}
+
+<div class="tarjeta">
+
+    <img src="{{ url_for('static', filename='img/' + equipo.imagen) }}"
+         alt="{{ equipo.nombre }}"
+         class="bandera">
+
+    <h3>{{ equipo.nombre }}</h3>
+
+</div>
+
+{% endfor %}
+
+    </div>
+
+</div>
+
+</body>
+</html>
